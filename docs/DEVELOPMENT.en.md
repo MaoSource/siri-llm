@@ -113,7 +113,9 @@ Script locations in the module are determined by the build-time environment vari
 
 The icon in configs is fixed to `ICON` in `src/module.mjs`, i.e. the repo's `icons/siri-llm.png` (Surge, Loon, Stash, and Shadowrocket have an icon field; Quantumult X does not). If the prefix does not end with `/dist`, or is not set, no icon is written.
 
-The five config files committed in the repo were built with `SCRIPT_BASE=https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist`. After changing code and rebuilding, include the same `SCRIPT_BASE` before committing, otherwise configs fall back to relative paths and cannot be installed from raw links.
+Quantumult X uses the pinned script URL in `build.mjs`. To upgrade, publish the updated `dist/` files in this fork first, then change the commit ID in `qxScriptBase` and rebuild. Set `QX_SCRIPT_BASE` to override the URL for a single build.
+
+The other four config files committed in the repo were built with `SCRIPT_BASE=https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist`. After changing code and rebuilding, include the same `SCRIPT_BASE` before committing, otherwise configs fall back to relative paths and cannot be installed from raw links.
 
 ## Unimplemented Ideas
 

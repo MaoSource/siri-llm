@@ -13,6 +13,8 @@ import { renderLoon, renderModule, renderQuanX, renderShadowrocket, renderStash 
  */
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const scriptBase = process.env.SCRIPT_BASE ?? "";
+// QX 固定到本仓库已发布的脚本版本，避免构建时跟随其他客户端的上游地址。
+const qxScriptBase = process.env.QX_SCRIPT_BASE ?? "https://raw.githubusercontent.com/MaoSource/siri-llm/b2ee15aa31bb1b609a6027f782606d0f48228372/dist";
 
 mkdirSync("dist", { recursive: true });
 await build({ ...bundleOptions, logLevel: "info" });
@@ -24,9 +26,9 @@ const options = { version, date, scriptBase };
 const files = {
 	"Siri.LLM.sgmodule": renderModule(options),
 	"Siri.LLM.lpx": renderLoon(options),
-	"Siri.LLM.quanx.conf": renderQuanX(options),
+	"Siri.LLM.quanx.conf": renderQuanX({ scriptBase: qxScriptBase }),
 	"Siri.LLM.stoverride": renderStash(options),
 	"Siri.LLM.shadowrocket.sgmodule": renderShadowrocket(options),
 };
 for (const [file, text] of Object.entries(files)) writeFileSync(file, text);
-console.log(`配置：${Object.keys(files).join("、")}（脚本路径：${scriptBase ? `${scriptBase}/…` : "文件名"}）`);
+console.log(`配置：${Object.keys(files).join("、")}（QX：${qxScriptBase}，其他脚本路径：${scriptBase ? `${scriptBase}/…` : "文件名"}）`);

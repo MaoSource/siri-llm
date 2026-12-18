@@ -113,7 +113,9 @@ test/stash-arguments.test.mjs  按官方文档核对 Stash 覆写参数的声明
 
 配置里的图标固定用 `src/module.mjs` 里的 `ICON`，也就是仓库的 `icons/siri-llm.png`（Surge、Loon、Stash、Shadowrocket 有图标字段，Quantumult X 没有）。前缀不以 `/dist` 结尾、或没设，就不写图标。
 
-仓库里提交的五个配置文件是用 `SCRIPT_BASE=https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist` 构建的。改了代码重新构建、提交前要带上同样的 `SCRIPT_BASE`，否则配置会退回相对路径，从 raw 链接就装不了了。
+Quantumult X 单独使用 `build.mjs` 中固定的脚本地址。升级时先把新版 `dist/` 提交并推送到本仓库，再把 `qxScriptBase` 中的提交 ID 更新为该版本并重新构建。单次构建可以用 `QX_SCRIPT_BASE` 覆盖地址。
+
+仓库里提交的其余四个配置文件是用 `SCRIPT_BASE=https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist` 构建的。改了代码重新构建、提交前要带上同样的 `SCRIPT_BASE`，否则配置会退回相对路径，从 raw 链接就装不了了。
 
 ## 没做的想法
 

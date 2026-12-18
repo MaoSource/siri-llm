@@ -43,7 +43,9 @@ https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx
 
 ### Quantumult X 远程重写
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.quanx.conf
+https://raw.githubusercontent.com/MaoSource/siri-llm/main/Siri.LLM.quanx.conf
+
+本分支的四个 QX 脚本固定在 MaoSource/siri-llm 的提交 `b2ee15a`。启用前请停用旧的同名重写，避免两份规则同时生效。
 
 ### Stash 覆写
 

@@ -43,7 +43,9 @@ https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx
 
 ### Quantumult X Remote Rewrite
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.quanx.conf
+https://raw.githubusercontent.com/MaoSource/siri-llm/main/Siri.LLM.quanx.conf
+
+The four QX scripts are pinned to commit `b2ee15a` in this fork. Disable the upstream rewrite before enabling this one.
 
 ### Stash Override
 
